@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>chippu — A tiny desk buddy for deep focus</title>
+  <meta
+    name="description"
+    content="chippu is a minimalist, always-on-top pixel-art Pomodoro timer for Windows that logs every session straight to Markdown and Obsidian."
+  />
+  <link rel="icon" type="image/png" href="assets/chippu.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Minimal Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="chippu home">
+        <img class="brand-icon" src="assets/chippu.png" alt="chippu hamster icon" />
+        <span class="brand-name">chippu</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#buddies">Buddies</a>
+        <a href="#markdown">Obsidian</a>
+        <a href="#download">Install</a>
+      </nav>
+
+      <a class="btn btn-primary btn-sm js-download-win" href="#download">
+        Download
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="js-version-text">v1.0.0</span> · Free &amp; 100% local-first
+          </div>
+
+          <h1>A tiny desk buddy for quiet, deep focus.</h1>
+
+          <p class="hero-subtitle">
+            <strong>chippu</strong> is a frameless, always-on-top pixel Pomodoro timer that floats peacefully on your desktop and logs every session straight to Markdown or Obsidian.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg js-download-win" href="#download">
+              <svg class="win-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.9V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.1L11.5 19.75V12.5Z" />
+              </svg>
+              <span>Download for Windows</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#buddies">Meet the 22 buddies</a>
+          </div>
+
+          <p class="download-meta">
+            Windows 10 / 11 · Installer (<code>chippu-Setup.exe</code>, 117 MB) · No account required
+          </p>
+
+          <p class="smartscreen-note">
+            <strong>Note:</strong> chippu is an independent, local-only app without a paid Windows signing certificate yet, so SmartScreen may say <em>“Windows protected your PC.”</em><br />
+            If it does, click <strong>More info → Run anyway</strong> to install — your timers and logs never leave your computer.
+          </p>
+
+          <p id="setup-notice" class="setup-notice" hidden>
+            <strong>Release link not set yet:</strong> Open <code>chippu-web/script.js</code> and replace <code>YOUR-USERNAME</code> with your GitHub repo link after uploading <code>chippu-Setup.exe</code> to GitHub Releases.
+          </p>
+        </div>
+
+        <!-- Live Interactive Preview Card -->
+        <div class="hero-visual">
+          <div class="desk-card">
+            <div class="desk-topbar">
+              <span class="desk-badge">TRY IT LIVE</span>
+              <span id="demo-buddy-name" class="desk-buddy-name">Hamster</span>
+            </div>
+
+            <div class="desk-stage" aria-label="Interactive chippu Pomodoro preview">
+              <div id="demo-avatar-layer" class="demo-avatar-layer"></div>
+
+              <div class="demo-pit" id="demo-pit">
+                <svg class="demo-pit-svg" width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+                  <circle cx="52" cy="52" r="48" fill="#57301f" />
+                  <path id="demo-wedge" d="" fill="#c38a42" />
+                  <circle cx="52" cy="52" r="50" fill="none" stroke="#0c123d" stroke-width="4" />
+                </svg>
+
+                <div id="demo-view-setup" class="demo-pit-view active">
+                  <div class="demo-min-row">
+                    <input id="demo-minutes" class="demo-minutes" type="text" inputmode="numeric" maxlength="3" value="25" aria-label="Demo minutes" />
+                    <span class="demo-min-label">MIN</span>
+                  </div>
+                  <input id="demo-task" class="demo-task" type="text" maxlength="24" placeholder="(task)" value="focus time" aria-label="Demo task" />
+                  <button id="demo-start" class="demo-pixel-btn demo-pixel-yellow" type="button">↵ START</button>
+                </div>
+
+                <div id="demo-view-timer" class="demo-pit-view">
+                  <div id="demo-running-task" class="demo-running-task">FOCUS TIME</div>
+                  <div id="demo-time" class="demo-time">25:00</div>
+                  <button id="demo-stop" class="demo-pixel-btn demo-pixel-white" type="button">STOP</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="desk-quick-picks" aria-label="Quick buddy switcher">
+              <button class="quick-pick active" data-buddy="hamster" type="button" title="Hamster">
+                <img src="assets/avatars/hamster.png" alt="Hamster" />
+              </button>
+              <button class="quick-pick" data-buddy="avocado" type="button" title="Avocado" id="qp-avocado"></button>
+              <button class="quick-pick" data-buddy="calico_cat" type="button" title="Calico Cat">
+                <img src="assets/avatars/calico_cat.png" alt="Calico Cat" />
+              </button>
+              <button class="quick-pick" data-buddy="frog" type="button" title="Frog">
+                <img src="assets/avatars/frog.png" alt="Frog" />
+              </button>
+              <button class="quick-pick" data-buddy="ghost" type="button" title="Ghost">
+                <img src="assets/avatars/ghost.png" alt="Ghost" />
+              </button>
+              <button class="quick-pick" data-buddy="octopus" type="button" title="Octopus">
+                <img src="assets/avatars/octopus.png" alt="Octopus" />
+              </button>
+            </div>
+            <p class="desk-caption">Demo runs 60× faster so you can watch the tan pit wedge grow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Workflow Section (Ellie-inspired) -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">HOW IT WORKS</span>
+          <h2>Simple enough to actually use every day.</h2>
+          <p>No dashboards, no streak anxiety, no tabs to get lost in. Just one tiny floating buddy on your screen.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Pick a buddy</h3>
+            <p>Hover over chippu anytime to reveal <code>•••</code> and swap between 22 crisp pixel-art companions.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>Set minutes &amp; task</h3>
+            <p>Type <code>1–180</code> minutes, add an optional short task label, and press <code>Enter</code> to begin.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Watch the pit fill</h3>
+            <p>A wall-clock accurate tan wedge grows clockwise so elapsed time feels calm and visual — even in the background.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">04</span>
+            <h3>Auto-log to Markdown</h3>
+            <p>When the gentle beep &amp; shake finish, press <code>Enter</code> to append one clean line to your vault or log folder.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 22-Buddy Gallery -->
+    <section id="buddies" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">22 INCLUDED BUDDIES</span>
+          <h2>Choose who sits beside your work.</h2>
+          <p>Click any buddy below to preview it inside the interactive timer at the top.</p>
+        </div>
+
+        <div id="buddy-gallery" class="buddy-gallery"></div>
+      </div>
+    </section>
+
+    <!-- Obsidian / Local-First Section -->
+    <section id="markdown" class="section">
+      <div class="container markdown-grid">
+        <div class="markdown-copy">
+          <span class="eyebrow">PLAIN TEXT &amp; LOCAL-FIRST</span>
+          <h2>Built for Obsidian vaults and simple Markdown logs.</h2>
+          <p>
+            On first launch — or anytime from the <code>•••</code> menu — choose your existing Obsidian vault, pick a specific <code>.md</code> file, or create a separate folder just for your Pomodoro logs.
+          </p>
+          <ul class="check-list">
+            <li><span class="check-box">✓</span> Works completely offline — zero servers, zero tracking</li>
+            <li><span class="check-box">✓</span> Appends cleanly without ever overwriting old entries</li>
+            <li><span class="check-box">✓</span> Tracks both completed and abandoned sessions accurately</li>
+            <li><span class="check-box">✓</span> Always-on-top, frameless <code>266×322</code> px transparent window</li>
+          </ul>
+        </div>
+
+        <div class="log-card" aria-label="Sample pomodoro-log.md file">
+          <div class="log-card-header">
+            <img src="assets/chippu.png" alt="" width="18" height="18" />
+            <span>pomodoro-log.md</span>
+          </div>
+          <pre class="log-code"><code><span class="md-h"># Pomodoro Logs</span>
+
+<span class="md-ok">- [x]</span> 2026-12-27 09:05 — 25 min planned, 25:00 elapsed — "write landing page" — completed
+<span class="md-ok">- [x]</span> 2026-12-27 10:15 — 45 min planned, 45:00 elapsed — "deep reading" — completed
+<span class="md-skip">- [ ]</span> 2026-12-27 11:30 — 25 min planned, 12:18 elapsed — "fix css hover" — abandoned
+<span class="md-ok">- [x]</span> 2026-12-27 14:00 — 30 min planned, 30:00 elapsed — completed</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section section-cta">
+      <div class="container">
+        <div class="cta-card">
+          <img class="cta-mascot" src="assets/chippu.png" alt="chippu hamster mascot" />
+          <div class="pill pill-center">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Latest release · <span class="js-version-text">v1.0.0</span>
+          </div>
+          <h2>Ready to focus with chippu?</h2>
+          <p class="cta-sub">
+            Download the installer, double-click it, and your hamster shortcut appears right on your Desktop. No terminal or Node.js needed.
+          </p>
+
+          <div class="cta-buttons">
+            <a class="btn btn-primary btn-lg js-download-win" href="#download">
+              <svg class="win-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path fill="currentColor" d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.9V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.1L11.5 19.75V12.5Z" />
+              </svg>
+              <span>Download for Windows (.exe)</span>
+            </a>
+            <span class="btn btn-disabled btn-lg" aria-disabled="true">
+              macOS (.dmg) · Coming soon
+            </span>
+          </div>
+
+          <p class="smartscreen-note smartscreen-center">
+            <strong>Note:</strong> chippu is an independent, local-only app without a paid Windows signing certificate yet, so SmartScreen may say <em>“Windows protected your PC.”</em><br />
+            If it does, click <strong>More info → Run anyway</strong> to install — your timers and logs never leave your computer.
+          </p>
+
+          <p class="update-note">
+            Updating later is safe: running a newer installer updates chippu in place and keeps your buddy, settings, and Markdown log path untouched.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img class="brand-icon" src="assets/chippu.png" alt="" />
+        <span class="brand-name">chippu</span>
+      </div>
+      <p class="footer-note">Made for calm, distraction-free focus · 100% local-first.</p>
+      <div class="footer-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#buddies">Buddies</a>
+        <a class="js-repo-link" href="#download">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="avocado.js"></script>
+  <script src="avatars.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

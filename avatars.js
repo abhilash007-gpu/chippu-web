@@ -1,0 +1,26 @@
+'use strict';
+
+window.CHIPPU_AVATARS = Object.freeze([
+  { id: 'avocado', label: 'Avocado', type: 'svg' },
+  { id: 'bee', label: 'Bee', type: 'img', src: 'assets/avatars/bee.png' },
+  { id: 'burger', label: 'Burger', type: 'img', src: 'assets/avatars/burger.png' },
+  { id: 'cactus', label: 'Cactus', type: 'img', src: 'assets/avatars/cactus.png' },
+  { id: 'calico_cat', label: 'Calico Cat', type: 'img', src: 'assets/avatars/calico_cat.png' },
+  { id: 'carrot', label: 'Carrot', type: 'img', src: 'assets/avatars/carrot.png' },
+  { id: 'chick', label: 'Chick', type: 'img', src: 'assets/avatars/chick.png' },
+  { id: 'cow', label: 'Cow', type: 'img', src: 'assets/avatars/cow.png' },
+  { id: 'cupcake', label: 'Cupcake', type: 'img', src: 'assets/avatars/cupcake.png' },
+  { id: 'dino_egg', label: 'Dino Egg', type: 'img', src: 'assets/avatars/dino_egg.png' },
+  { id: 'flame', label: 'Flame', type: 'img', src: 'assets/avatars/flame.png' },
+  { id: 'frog', label: 'Frog', type: 'img', src: 'assets/avatars/frog.png' },
+  { id: 'ghost', label: 'Ghost', type: 'img', src: 'assets/avatars/ghost.png' },
+  { id: 'hamster', label: 'Hamster', type: 'img', src: 'assets/avatars/hamster.png' },
+  { id: 'koala', label: 'Koala', type: 'img', src: 'assets/avatars/koala.png' },
+  { id: 'lamb', label: 'Lamb', type: 'img', src: 'assets/avatars/lamb.png' },
+  { id: 'octopus', label: 'Octopus', type: 'img', src: 'assets/avatars/octopus.png' },
+  { id: 'owl', label: 'Owl', type: 'img', src: 'assets/avatars/owl.png' },
+  { id: 'panda', label: 'Panda', type: 'img', src: 'assets/avatars/panda.png' },
+  { id: 'shiba', label: 'Shiba', type: 'img', src: 'assets/avatars/shiba.png' },
+  { id: 'sprout', label: 'Sprout', type: 'img', src: 'assets/avatars/sprout.png' },
+  { id: 'strawberry', label: 'Strawberry', type: 'img', src: 'assets/avatars/strawberry.png' },
+]);
