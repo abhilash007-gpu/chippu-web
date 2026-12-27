@@ -7,6 +7,8 @@ const CHIPPU_CONFIG = {
   version: '1.0.0',
   windowsDownloadUrl:
     'https://github.com/abhilash007-gpu/chippu/releases/latest/download/chippu-Setup.exe',
+  macDownloadUrl:
+    'https://github.com/abhilash007-gpu/chippu/releases/latest/download/chippu.dmg',
   androidDownloadUrl:
     'https://github.com/abhilash007-gpu/chippu-android/releases/latest/download/chippu.apk',
   repoUrl: 'https://github.com/abhilash007-gpu/chippu',
@@ -58,6 +60,11 @@ const CHIPPU_CONFIG = {
         }
       });
     }
+  });
+
+  document.querySelectorAll('.js-download-mac').forEach((el) => {
+    el.setAttribute('href', CHIPPU_CONFIG.macDownloadUrl);
+    el.setAttribute('download', 'chippu.dmg');
   });
 
   document.querySelectorAll('.js-download-android').forEach((el) => {
