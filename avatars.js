@@ -1,6 +1,7 @@
 'use strict';
 
 window.CHIPPU_AVATARS = Object.freeze([
+  { id: 'octopus', label: 'Octopus', type: 'img', src: 'assets/avatars/octopus.png' },
   { id: 'avocado', label: 'Avocado', type: 'svg' },
   { id: 'bee', label: 'Bee', type: 'img', src: 'assets/avatars/bee.png' },
   { id: 'burger', label: 'Burger', type: 'img', src: 'assets/avatars/burger.png' },
@@ -17,7 +18,6 @@ window.CHIPPU_AVATARS = Object.freeze([
   { id: 'hamster', label: 'Hamster', type: 'img', src: 'assets/avatars/hamster.png' },
   { id: 'koala', label: 'Koala', type: 'img', src: 'assets/avatars/koala.png' },
   { id: 'lamb', label: 'Lamb', type: 'img', src: 'assets/avatars/lamb.png' },
-  { id: 'octopus', label: 'Octopus', type: 'img', src: 'assets/avatars/octopus.png' },
   { id: 'owl', label: 'Owl', type: 'img', src: 'assets/avatars/owl.png' },
   { id: 'panda', label: 'Panda', type: 'img', src: 'assets/avatars/panda.png' },
   { id: 'shiba', label: 'Shiba', type: 'img', src: 'assets/avatars/shiba.png' },

@@ -35,7 +35,7 @@ const CHIPPU_CONFIG = {
   const qpAvocado = document.getElementById('qp-avocado');
   const setupNotice = document.getElementById('setup-notice');
 
-  let activeBuddyId = 'hamster';
+  let activeBuddyId = 'octopus';
   let timerId = null;
   let totalSimSeconds = 0;
   let startedAtMs = 0;
@@ -222,5 +222,5 @@ const CHIPPU_CONFIG = {
   });
 
   buildGallery();
-  selectBuddy('hamster');
+  selectBuddy('octopus');
 })();
