@@ -343,6 +343,12 @@ code {
   margin-top: 6px;
 }
 
+.demo-avatar-layer img.avocado-img {
+  width: 224px;
+  height: 266px;
+  margin-top: 0;
+}
+
 .demo-pit {
   position: absolute;
   width: 104px;
@@ -360,6 +366,17 @@ code {
   width: 104px;
   height: 104px;
   pointer-events: none;
+}
+
+.desk-stage.is-avocado .demo-pit,
+.desk-stage.is-avocado .demo-pit-svg {
+  width: 118px;
+  height: 118px;
+}
+
+.desk-stage.is-avocado .demo-pit {
+  left: 51px;
+  top: 137px;
 }
 
 .demo-pit-view {

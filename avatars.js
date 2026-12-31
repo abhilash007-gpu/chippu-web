@@ -2,7 +2,7 @@
 
 window.CHIPPU_AVATARS = Object.freeze([
   { id: 'octopus', label: 'Octopus', type: 'img', src: 'assets/avatars/octopus.png' },
-  { id: 'avocado', label: 'Avocado', type: 'svg' },
+  { id: 'avocado', label: 'Avocado', type: 'img', src: 'assets/avatars/avocado_mascot.png' },
   { id: 'bee', label: 'Bee', type: 'img', src: 'assets/avatars/bee.png' },
   { id: 'burger', label: 'Burger', type: 'img', src: 'assets/avatars/burger.png' },
   { id: 'cactus', label: 'Cactus', type: 'img', src: 'assets/avatars/cactus.png' },

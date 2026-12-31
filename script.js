@@ -20,6 +20,7 @@ const CHIPPU_CONFIG = {
   const PIT_R = 48;
 
   const avatars = window.CHIPPU_AVATARS || [];
+  const demoStage = document.querySelector('.desk-stage');
   const demoAvatarLayer = document.getElementById('demo-avatar-layer');
   const demoBuddyName = document.getElementById('demo-buddy-name');
   const demoWedge = document.getElementById('demo-wedge');
@@ -32,7 +33,6 @@ const CHIPPU_CONFIG = {
   const demoRunningTask = document.getElementById('demo-running-task');
   const demoTime = document.getElementById('demo-time');
   const buddyGallery = document.getElementById('buddy-gallery');
-  const qpAvocado = document.getElementById('qp-avocado');
   const setupNotice = document.getElementById('setup-notice');
 
   let activeBuddyId = 'octopus';
@@ -80,14 +80,6 @@ const CHIPPU_CONFIG = {
     }
   });
 
-  // Insert mini SVG avocado inside the quick-pick button
-  if (qpAvocado && window.ChippuAvocado) {
-    const mini = window.ChippuAvocado.createAvocadoSvg();
-    mini.setAttribute('width', '28');
-    mini.setAttribute('height', '28');
-    qpAvocado.appendChild(mini);
-  }
-
   function pad2(n) {
     return String(Math.floor(n)).padStart(2, '0');
   }
@@ -111,11 +103,17 @@ const CHIPPU_CONFIG = {
     activeBuddyId = found.id;
     demoBuddyName.textContent = found.label;
     demoAvatarLayer.innerHTML = '';
+    if (demoStage) {
+      demoStage.classList.toggle('is-avocado', found.id === 'avocado');
+    }
 
     if (found.type === 'svg' && window.ChippuAvocado) {
       demoAvatarLayer.appendChild(window.ChippuAvocado.createAvocadoSvg());
     } else {
       const img = document.createElement('img');
+      if (found.id === 'avocado') {
+        img.className = 'avocado-img';
+      }
       img.src = found.src;
       img.alt = found.label;
       img.draggable = false;
